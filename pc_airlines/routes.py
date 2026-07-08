@@ -43,17 +43,23 @@ def points_for_person(person_id):
 
 @app.route("/flight/book", methods=['POST'])
 def book_flight():
-    flight = models.Flight.query.filter_by(id=request.json["flight_id"]).one_or_none()
-    if flight:
-        person = models.Person.query.filter_by(id=request.json["person_id"]).one_or_none()
-        if person := models.Person.query.filter_by(id=request.json["person_id"]).one_or_none():
-            if not list(filter(lambda x: x == request.json["flight_id"], map(lambda x: x.id, person.flights))):
-                booking = models.XrefPersonFlight(
-                    person_id=request.json["person_id"],
-                    flight_id=request.json["flight_id"],
-                )
-                db.session.add(booking)
-                db.session.commit()
-                return "ok", 200
-    return "Vol ou passager non trouvé", 404
+    flight_id = request.json.get("flight_id")
+    person_id = request.json.get("person_id")
+    if not flight_id or not person_id:
+        return 400, "Données d'entrée mal formattées"
+    flight = models.Flight.query.filter_by(id=flight_id).one_or_none()
+    if not flight:
+        return "Vol non trouvé", 404
+    person = models.Person.query.filter_by(id=person_id).one_or_none()
+    if not person:
+        return "Passager non trouvé", 404
+    if list(filter(lambda x: x == flight_id, map(lambda x: x.id, person.flights))):
+        return "Le passager a déjà réservé ce vol", 404
+    booking = models.XrefPersonFlight(
+        person_id=person_id,
+        flight_id=flight_id,
+    )
+    db.session.add(booking)
+    db.session.commit()
+    return "ok", 200
 
