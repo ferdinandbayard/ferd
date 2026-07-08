@@ -24,15 +24,17 @@ def welcome():
 
 @app.route("/person/<person_id>/flights")
 def flights_for_person(person_id):
+    person = models.Person.query.filter_by(person_id).one_or_none()
+    if not person:
+        return "Passager non trouvé", 404
     return json.dumps([{
-        "id": flight.id,
-        "origin": {"id": flight.origin.id, "name": flight.origin.name},
-        "destination":{"id": flight.destination.id,"name": flight.destination.name},
-        "plane":{"id": flight.plane.id,"registration": flight.plane.registration},
-        "people": [{"id": person.id,"name": person.name} for person in models.Person.query.all() if flight.id in [flight.id for flight in person.flights]],
-        "number": flight.number,
-        "distance": flight.distance}
-        for flight in models.Person.query.filter(models.Person.id == person_id).all()[0].flights], indent=4)
+            "id": flight.id,
+            "origin": {"id": flight.origin.id, "name": flight.origin.name},
+            "destination":{"id": flight.destination.id,"name": flight.destination.name},
+            "plane":{"id": flight.plane.id,"registration": flight.plane.registration},
+            "people": [{"id": passenger.id,"name": passenger.name} for passenger in flight.passengers],
+            "number": flight.number,
+            "distance": flight.distance} for flight in person.flights], indent=4)
 
 
 @app.route("/person/<person_id>/points")
