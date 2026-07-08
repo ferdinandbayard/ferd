@@ -96,6 +96,9 @@ Le client aimerait ajouter un programme de fidélité rétroactif à ses voyageu
 
 Le développeur précédent a dit avoir commencé à travailler dessus. Reprenez son travail et finissez l'implémentation.
 
+Commentaire de Ferdinand :
+je n'ai pas trouvé le travail du précédent développeur. Il me semble déjà manquer la donnée de la date du Flight.
+
 
 Requête bonus
 -------------
