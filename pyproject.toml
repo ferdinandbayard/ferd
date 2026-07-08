@@ -1,0 +1,9 @@
+[project]
+name = "pc_airlines"
+description = "test technique"
+version = "0.1.0"
+authors = [
+    { name = "bob", email = "bob@example.com" }
+]
+dependencies = [
+]

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en" style="margin-left: 30px;">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PC Airlines</title>
+</head>
+<body>
+    <h1>🛫 PC Airlines 🛬</h1>
+    <div>
+        <h1>Contexte</h1>
+        <p>
+          Nous sommes un compagnie aérienne internationale avec énormément de clients. 
+          En reprenant le projet vous devez être conscient que les performances et
+          la stabilité sont très importantes pour le client. Le développeur
+          précédent a laissé le projet dans un état discutable et vous devez
+          répondre aux demandes du client tout en améliorant sa maintenabilité
+          et les performances. Le client vous a prévenu qu'il n'accepterait pas
+          d'avoir des régressions à chaque mise en prod comme c'était le cas
+          précédemment.
+        </p>
+        <div>
+            <h2>Requête 1</h2>
+            <p>
+                Un audit a montré que la fonction <cite>book_flight</cite> était
+                fragile et peu maintenable. Il nous rappelle qu'un passager ne doit
+                pas pouvoir réserver deux fois le même vol. De plus le client se
+                plaint des messages d'erreur qui n'aident personne, voir de
+                plantages dans certains cas. Corrigez ces problèmes.
+            </p>
+        </div>
+        <div>
+          <h2>Requête 2</h2>
+          <p>Le client se plaint de la lenteur des appels à</p>
+          <p>
+            <a href>http://localhost:5000/person/12/flights</a>
+          </p>
+          <p>
+            qui selon lui prennent plus de 2 minutes et plantent assez souvent.
+            Améliorez-en la fiabilité et les performances.
+          </p>
+        </div>
+        <div>
+          <h2>Requête 3</h2>
+          <p>
+            Le client aimerait ajouter un programme de fidélité rétroactif à ses
+            voyageurs avec les règles suivantes :
+          </p>
+          <blockquote>
+            <ul>
+              <li>Les 3 premiers vols comptent double</li>
+              <li>Si un voyageur a plusieurs réservations sur un vol, ce vol ne compte qu'une seule fois</li>
+              <li>au-delà de 7 vols les points sont divisés par 2</li>
+              <li>un km parcouru rapporte 0.7 points</li>
+            </ul>
+          </blockquote>
+          <p>
+            Le développeur précédent a dit avoir commencé à travailler dessus.
+            Reprenez son travail et finissez l'implémentation.
+          </p>
+        </div>
+        <div>
+          <h2>Requête bonus</h2>
+          <p>
+            Le client souhaiterait connaitre la faisabilité et le coût d'un
+            système de tracking de bagages intégré dans l'application. Il s'agit
+            d'accéder à l'historique de la localisation des bagages. Comment
+            le concevriez-vous ?
+          </p>
+        </div>
+      </div>
+      <div>
+        <h1>Notes</h1>
+        <p>
+          Le fichier <code>data.py</code> est hors limites
+          de l'exercice. Il n'est présent que pour simuler l’existence d'une
+          infra plus complexe. Vous pouvez le modifier mais ces modifications ne
+          seront pas évaluées.
+        </p>
+        <p>
+          Le dossier <code>tests</code> contient trois cas
+          de tests pour vous aider à démarrer. Vous pouvez les modifier ou en
+          ajouter d'autres.
+        </p>
+        <p>
+          Les requêtes sont indépendantes et peuvent être traitées dans
+          n'importe quel ordre. L'idée est plus importante que l'exécution : si
+          vous avez une bonne idée mais pas le temps de la coder laissez un
+          commentaire ça nous intéresse.
+        </p>
+      </div>
+    </div>
+</body>
